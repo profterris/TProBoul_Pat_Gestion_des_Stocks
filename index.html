@@ -186,6 +186,49 @@ main {
 .jauge { margin: 18px 0 8px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
 .jauge svg { width: 100%; height: auto; display: block; }
 
+
+/* ── EXPLICATION FORMULE (ajout) ─────────────────────────── */
+.explic {
+  background: #fffaf0;
+  border: 1px solid #f0dc9c;
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.explic .explic-titre {
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9a5d00;
+  margin-bottom: 8px;
+}
+.explic h3 { font-family: var(--font-head); font-size: 16px; color: #3a2a10; margin: 14px 0 6px; }
+.flux { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 10px 0; }
+.flux .case {
+  flex: 1 1 130px;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.flux .case .pic { font-size: 26px; display: block; }
+.flux .case strong { display: block; font-size: 15px; margin-top: 4px; }
+.flux .op { align-self: center; font-family: var(--font-head); font-size: 26px; font-weight: 800; color: #9a5d00; }
+.flux .case.debut { border-color: #9fc3e6; }
+.flux .case.achat { border-color: #9fd3b4; }
+.flux .case.fin { border-color: #efc0b8; }
+.flux .case.utilise { border-color: var(--accent); background: #fdf2dc; }
+.explic ol { margin: 6px 0 6px 22px; }
+.explic .attention { background: #fbe8e5; border-radius: 6px; padding: 8px 12px; margin-top: 10px; font-size: 14.5px; }
+
 /* ── CARTE EXERCICE ──────────────────────────────────────── */
 .exo-card {
   background: var(--card);
@@ -945,6 +988,48 @@ hr.section-sep { border: none; border-top: 1px solid var(--border); margin: 54px
   <code>Coefficient de rotation = coût d'achat utilisé ÷ stock moyen</code>
   <code>Durée moyenne de stockage = nombre de jours d'ouverture ÷ coefficient de rotation</code>
   <p class="note">Rotation = combien de fois le stock est renouvelé dans l'année. Durée = combien de jours un produit reste en réserve. Plus la durée est courte, mieux c'est (moins d'argent bloqué, produits plus frais).</p>
+</div>
+
+<div class="explic">
+  <div class="explic-titre">🔍 comprendre la première formule</div>
+  <p><strong>Le coût d'achat utilisé</strong>, c'est la valeur (en euros) des produits que la boulangerie a <strong>vraiment utilisés</strong> pendant l'année pour fabriquer ses pains et ses gâteaux.</p>
+  <p>Attention : ce n'est pas la même chose que les achats. On n'utilise pas tout ce qu'on achète, et on utilise aussi ce qui était déjà dans la réserve.</p>
+
+  <h3>🥖 Comme une boîte de farine</h3>
+  <div class="flux">
+    <div class="case debut"><span class="pic">📦</span>Au début de l'année, il y a déjà<strong>stock initial</strong></div>
+    <div class="op">+</div>
+    <div class="case achat"><span class="pic">🚚</span>Pendant l'année, j'achète<strong>achats</strong></div>
+    <div class="op">−</div>
+    <div class="case fin"><span class="pic">📦</span>À la fin de l'année, il reste<strong>stock final</strong></div>
+    <div class="op">=</div>
+    <div class="case utilise"><span class="pic">🥐</span>Ce que j'ai utilisé<strong>coût d'achat utilisé</strong></div>
+  </div>
+
+  <h3>🧮 La méthode en 3 étapes</h3>
+  <ol>
+    <li>Je prends ce qu'il y avait <strong>au début</strong> (stock initial).</li>
+    <li>J'<strong>ajoute</strong> tout ce que j'ai acheté (achats) : j'obtiens tout ce que j'ai eu dans l'année.</li>
+    <li>J'<strong>enlève</strong> ce qui reste à la fin (stock final) : ce qui reste n'a pas été utilisé.</li>
+  </ol>
+
+  <h3>✏️ Exemple : le sucre</h3>
+  <p>1er janvier : 500 € de sucre dans la réserve. Achats de l'année : 8 000 €. 31 décembre : il reste 700 € de sucre.</p>
+  <code style="display:block;background:#fff;border:1px solid #f0dc9c;border-radius:5px;padding:8px 14px;font-family:'Courier New',monospace;font-weight:700;color:#7a4a00;margin:6px 0">500 + 8 000 − 700 = 7 800 €</code>
+  <p>La boulangerie a utilisé <strong>7 800 €</strong> de sucre dans l'année. Elle en a acheté 8 000 €, mais une partie est restée dans la réserve.</p>
+
+  <p class="attention">⚠️ <strong>Erreur fréquente :</strong> inverser les signes. On <strong>ajoute</strong> le stock initial et on <strong>enlève</strong> le stock final.</p>
+
+  <h3>🎯 À toi : le beurre</h3>
+  <p>Stock initial : 300 €. Achats : 12 000 €. Stock final : 500 €. Calcule le coût d'achat du beurre utilisé.</p>
+  <button class="btn-corrige" onclick="toggleCorr(this)">✅ Voir la correction</button>
+  <div class="correction">
+    <div class="corr-etape">
+      <code>300 + 12 000 − 500 = 11 800 €</code>
+      <p class="res">Coût d'achat du beurre utilisé = 11 800 €</p>
+      <p class="conclu">Ce résultat sert ensuite à calculer le coefficient de rotation (3e formule).</p>
+    </div>
+  </div>
 </div>
 
 <!-- EX 8 -->
